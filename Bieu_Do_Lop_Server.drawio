@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="ServerSideClassDiagram" name="Server Class Diagram">
+    <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size: 18px; color: #065F46;&quot;&gt;BIỂU ĐỒ LỚP PHÍA SERVER (SERVER-SIDE CLASS DIAGRAM)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 12px; color: #475569;&quot;&gt;Dự án: Hệ thống quản trị máy chủ Messenger TCP (Socket Framing + ThreadPool + MongoDB NoSQL)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="650" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ServerApplication -->
+        <mxCell id="class_ServerApp" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ServerApplication&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;&lt;i&gt;Kế thừa: Application (JavaFX)&lt;/i&gt;&lt;br/&gt;- server: TCPServer&lt;br/&gt;- statusLabel: Label&lt;br/&gt;- connectionCount: Label&lt;br/&gt;- onlineCount: Label&lt;br/&gt;- uptimeLabel: Label&lt;br/&gt;- memoryUsage: Label&lt;br/&gt;- sessionsTable: TableView&amp;lt;ClientSession&amp;gt;&lt;br/&gt;- logArea: TextArea&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ start(stage: Stage): void&lt;br/&gt;+ startServer(): void&lt;br/&gt;+ stopServer(): void&lt;br/&gt;+ refreshDashboard(): void&lt;br/&gt;+ onKick(username: String): void&lt;br/&gt;+ onBan(username: String): void&lt;br/&gt;+ onBroadcast(msg: String): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="80" width="290" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- TCPServer -->
+        <mxCell id="class_TCPServer" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;TCPServer&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ PORT: int = 8888&lt;br/&gt;- threadPool: ExecutorService&lt;br/&gt;- sessionManager: SessionManager&lt;br/&gt;- userRepo: UserRepository&lt;br/&gt;- router: PacketRouter&lt;br/&gt;- serverSocket: ServerSocket&lt;br/&gt;- running: boolean&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ start(): void&lt;br/&gt;+ shutdown(): void&lt;br/&gt;+ isRunning(): boolean&lt;br/&gt;+ broadcastNotice(msg: String): boolean&lt;br/&gt;- acceptConnections(l: ServerSocket): void&lt;br/&gt;- handleClientSocket(socket: Socket): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="310" width="290" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- SessionManager -->
+        <mxCell id="class_SessionMgr" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;SessionManager&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&amp;lt;&amp;lt;Singleton&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- instance: SessionManager {static}&lt;br/&gt;- activeSessions: ConcurrentHashMap&amp;lt;String, ClientSession&amp;gt;&lt;br/&gt;- tokenToUserId: ConcurrentHashMap&amp;lt;String, String&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ getInstance(): SessionManager {static}&lt;br/&gt;+ registerSession(uid: String, s: ClientSession): void&lt;br/&gt;+ removeSession(uid: String): void&lt;br/&gt;+ getSession(uid: String): ClientSession&lt;br/&gt;+ broadcast(packet: Packet): void&lt;br/&gt;+ broadcastTo(packet: Packet, uids: Collection): void&lt;br/&gt;+ getOnlineUserIds(): Set&amp;lt;String&amp;gt;&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="310" width="310" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- ClientSession -->
+        <mxCell id="class_ClientSession" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ClientSession&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;&lt;i&gt;Hiện thực: Runnable&lt;/i&gt;&lt;br/&gt;- socket: Socket&lt;br/&gt;- is: DataInputStream&lt;br/&gt;- os: DataOutputStream&lt;br/&gt;- user: User&lt;br/&gt;- sessionToken: String&lt;br/&gt;- router: PacketRouter&lt;br/&gt;- connectedAt: Instant&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ run(): void&lt;br/&gt;+ sendPacket(packet: Packet): void&lt;br/&gt;+ sendFrame(frame: Frame): void&lt;br/&gt;+ close(): void&lt;br/&gt;+ getUser(): User&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="310" width="280" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter -->
+        <mxCell id="class_Router" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;PacketRouter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- userRepo: UserRepository&lt;br/&gt;- messageRepo: MessageRepository&lt;br/&gt;- convRepo: ConversationRepository&lt;br/&gt;- friendRepo: FriendRepository&lt;br/&gt;- auditRepo: AuditLogRepository&lt;br/&gt;- sessionManager: SessionManager&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ handlePacket(session: ClientSession, p: Packet): void&lt;br/&gt;- handleAuth(session: ClientSession, p: Packet): void&lt;br/&gt;- handleMessage(session: ClientSession, p: Packet): void&lt;br/&gt;- handleCall(session: ClientSession, p: Packet): void&lt;br/&gt;- handleFile(session: ClientSession, p: Packet): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="560" width="310" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- PasswordUtils -->
+        <mxCell id="class_PassUtils" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;PasswordUtils&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ hashPassword(pass: String): String {static}&lt;br/&gt;+ verifyPassword(plain: String, hash: String): boolean {static}&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="580" width="310" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ProtocolUtils -->
+        <mxCell id="class_ProtoUtils" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ProtocolUtils&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ readFrame(in: DataInputStream): Frame {static}&lt;br/&gt;+ writeFrame(out: DataOutputStream, type: byte, payload: byte[]): void {static}&lt;br/&gt;+ writePacket(out: DataOutputStream, packet: Packet): void {static}&lt;br/&gt;+ parsePacket(frame: Frame): Packet {static}&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="580" width="320" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Repositories -->
+        <!-- UserRepository -->
+        <mxCell id="class_UserRepo" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;UserRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- collection: MongoCollection&lt;br/&gt;- inMemoryUsers: Map&amp;lt;String, User&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ findByUsername(u: String): User&lt;br/&gt;+ findById(id: String): User&lt;br/&gt;+ save(user: User): User&lt;br/&gt;+ updateStatus(id: String, st: String): void&lt;br/&gt;+ setBanned(id: String, ban: boolean): void&lt;br/&gt;+ searchUsers(q: String): List&amp;lt;User&amp;gt;&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="790" width="250" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- MessageRepository -->
+        <mxCell id="class_MsgRepo" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;MessageRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- collection: MongoCollection&lt;br/&gt;- inMemoryMessages: Map&amp;lt;String, List&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ saveMessage(msg: Message): Message&lt;br/&gt;+ getMessageHistory(cid: String, lim: int): List&lt;br/&gt;+ updateContent(id: String, text: String): void&lt;br/&gt;+ setRecalled(id: String): void&lt;br/&gt;+ updateReactions(id: String, reacts: Map): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="790" width="260" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- ConversationRepository -->
+        <mxCell id="class_ConvRepo" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ConversationRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- collection: MongoCollection&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ createConversation(conv: Conversation): Conversation&lt;br/&gt;+ getUserConversations(uid: String): List&lt;br/&gt;+ addMember(cid: String, uid: String): void&lt;br/&gt;+ updateLastMessage(cid: String, snip: String): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="790" width="260" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- FriendRepository -->
+        <mxCell id="class_FriendRepo" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;FriendRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- reqCollection: MongoCollection&lt;br/&gt;- friendCollection: MongoCollection&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ sendFriendRequest(from: String, to: String): FriendRequest&lt;br/&gt;+ acceptFriendRequest(reqId: String): boolean&lt;br/&gt;+ getFriends(uid: String): List&amp;lt;User&amp;gt;&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="790" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDBManager -->
+        <mxCell id="class_MongoMgr" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;MongoDBManager&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&amp;lt;&amp;lt;Singleton&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- instance: MongoDBManager {static}&lt;br/&gt;- mongoClient: MongoClient&lt;br/&gt;- database: MongoDatabase&lt;br/&gt;- isConnected: boolean&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ getInstance(): MongoDBManager {static}&lt;br/&gt;+ getCollection(name: String): MongoCollection&lt;br/&gt;- initConnection(): void&lt;br/&gt;- createIndexes(): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1030" width="280" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS / EDGES -->
+        <!-- ServerApplication to TCPServer -->
+        <mxCell id="edge_app_server" value="Khởi chạy &amp; Điều khiển" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ServerApp" target="class_TCPServer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TCPServer to SessionManager (Composition) -->
+        <mxCell id="edge_server_sm" value="Quản lý phiên" style="endArrow=diamondThin;endFill=1;endSize=14;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_TCPServer" target="class_SessionMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TCPServer to ClientSession (ThreadPool worker) -->
+        <mxCell id="edge_server_cs" value="Phân phối luồng ThreadPool" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_TCPServer" target="class_ClientSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TCPServer to PacketRouter -->
+        <mxCell id="edge_server_router" value="Định tuyến sự kiện" style="endArrow=diamondThin;endFill=1;endSize=14;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_TCPServer" target="class_Router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ClientSession to PacketRouter -->
+        <mxCell id="edge_cs_router" value="Chuyển tiếp Packet" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ClientSession" target="class_Router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ClientSession to ProtocolUtils -->
+        <mxCell id="edge_cs_proto" value="Đọc / Ghi Frame" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ClientSession" target="class_ProtoUtils">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to SessionManager -->
+        <mxCell id="edge_router_sm" value="Phát tán tin nhắn" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_Router" target="class_SessionMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to PasswordUtils -->
+        <mxCell id="edge_router_pass" value="Xác thực BCrypt" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_Router" target="class_PassUtils">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to UserRepository -->
+        <mxCell id="edge_router_user" value="Quản lý tài khoản" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_Router" target="class_UserRepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to MessageRepository -->
+        <mxCell id="edge_router_msg" value="Lưu trữ tin nhắn" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_Router" target="class_MsgRepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to ConversationRepository -->
+        <mxCell id="edge_router_conv" value="Quản lý hội thoại" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_Router" target="class_ConvRepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PacketRouter to FriendRepository -->
+        <mxCell id="edge_router_friend" value="Quản lý bạn bè" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_Router" target="class_FriendRepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Repositories to MongoDBManager -->
+        <mxCell id="edge_user_mongo" value="Truy xuất CSDL" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontColor=#065F46;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_UserRepo" target="class_MongoMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_msg_mongo" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_MsgRepo" target="class_MongoMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_conv_mongo" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ConvRepo" target="class_MongoMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_friend_mongo" style="endArrow=classic;dashed=1;html=1;strokeColor=#047857;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_FriendRepo" target="class_MongoMgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

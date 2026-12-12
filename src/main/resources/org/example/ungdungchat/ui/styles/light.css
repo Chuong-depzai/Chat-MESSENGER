@@ -1,0 +1,26 @@
+/* ========================================================================= */
+/* THEME LIGHT - MESSENGER DESKTOP (ĐỒNG BỘ TONE GIẤY KEM & MỰC ĐEN LOGIN)   */
+/* ========================================================================= */
+
+.root {
+    -color-bg: #f4f0e8;
+    -color-surface: #fbf9f3;
+    -color-hover: #eae3d5;
+    -color-text: #151310;
+    -color-text-secondary: #787166;
+    -color-accent: #151310;
+    -color-accent-hover: #2b2722;
+    -color-accent-text: #faf7f1;
+    -color-sender-name: #164e63;
+    -color-bubble-in: #ffffff;
+    -color-bubble-out: #151310;
+    -color-bubble-out-border: #151310;
+    -color-bubble-in-text: #151310;
+    -color-bubble-out-text: #faf7f1;
+    -color-bubble-out-subtext: rgba(250, 247, 241, 0.72);
+    -color-divider: #e2dccf;
+    -color-divider-strong: #d1c9ba;
+    -color-badge-online: #16a34a;
+    -color-danger: #dc2626;
+    -color-card-bg: #ffffff;
+}

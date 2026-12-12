@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram id="ClientSideClassDiagram" name="Client Class Diagram">
+    <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size: 18px; color: #1E3A8A;&quot;&gt;BIỂU ĐỒ LỚP PHÍA CLIENT (CLIENT-SIDE CLASS DIAGRAM)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 12px; color: #475569;&quot;&gt;Dự án: Hệ thống trò chuyện Messenger TCP (JavaFX + Socket TCP + Java Sound API)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- HelloApplication -->
+        <mxCell id="class_HelloApp" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;HelloApplication&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;&lt;i&gt;Kế thừa: Application (JavaFX)&lt;/i&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ start(primaryStage: Stage): void&lt;br/&gt;+ main(args: String[]): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="80" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- HelloController -->
+        <mxCell id="class_HelloCtrl" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;HelloController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- client: ChatClient&lt;br/&gt;- txtLoginIdentifier: TextField&lt;br/&gt;- txtLoginPassword: PasswordField&lt;br/&gt;- txtHost: TextField&lt;br/&gt;- txtPort: TextField&lt;br/&gt;- txtRegUsername: TextField&lt;br/&gt;- txtRegDisplayName: TextField&lt;br/&gt;- txtRegEmail: TextField&lt;br/&gt;- txtRegPassword: PasswordField&lt;br/&gt;- lblStatus: Label&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ initialize(): void&lt;br/&gt;+ onSwitchToLogin(): void&lt;br/&gt;+ onSwitchToRegister(): void&lt;br/&gt;+ onLogin(): void&lt;br/&gt;+ onRegister(): void&lt;br/&gt;- ensureConnected(): boolean&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="530" y="210" width="260" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- ChatController -->
+        <mxCell id="class_ChatCtrl" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ChatController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- client: ChatClient&lt;br/&gt;- audioService: AudioService&lt;br/&gt;- stage: Stage&lt;br/&gt;- activeConversation: Conversation&lt;br/&gt;- allConversations: List&amp;lt;Conversation&amp;gt;&lt;br/&gt;- rootPane: BorderPane&lt;br/&gt;- txtSearch: TextField&lt;br/&gt;- listConversations: ListView&amp;lt;Conversation&amp;gt;&lt;br/&gt;- boxMessages: VBox&lt;br/&gt;- txtComposer: TextArea&lt;br/&gt;- btnVoiceRecord: Button&lt;br/&gt;- btnVoiceCall: Button&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ init(client: ChatClient, stage: Stage): void&lt;br/&gt;+ onSend(): void&lt;br/&gt;+ onVoiceRecordToggle(): void&lt;br/&gt;+ onStartVoiceCall(): void&lt;br/&gt;+ renderMessage(msg: Message): void&lt;br/&gt;+ onMessageReceived(message: Message): void&lt;br/&gt;+ onMessageEdited(id: String, content: String): void&lt;br/&gt;+ onMessageRecalled(id: String): void&lt;br/&gt;+ onMessageReacted(id: String, reacts: Map): void&lt;br/&gt;+ onUserOnline(uid: String, u: String, d: String): void&lt;br/&gt;+ onUserOffline(uid: String): void&lt;br/&gt;+ onCallSignal(call: CallSession, sig: String): void&lt;br/&gt;+ onAudioReceived(audioData: byte[]): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="490" width="320" height="360" as="geometry" />
+        </mxCell>
+
+        <!-- AudioService -->
+        <mxCell id="class_AudioSvc" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;AudioService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ FORMAT: AudioFormat (PCM 16kHz)&lt;br/&gt;- targetLine: TargetDataLine&lt;br/&gt;- sourceLine: SourceDataLine&lt;br/&gt;- isRecordingVoiceMessage: AtomicBoolean&lt;br/&gt;- isCallStreaming: AtomicBoolean&lt;br/&gt;- voiceMessageBuffer: ByteArrayOutputStream&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ startVoiceRecording(): boolean&lt;br/&gt;+ stopVoiceRecording(): File&lt;br/&gt;+ startCallStreaming(consumer: Consumer): boolean&lt;br/&gt;+ stopCallStreaming(): void&lt;br/&gt;+ playReceivedAudioChunk(data: byte[]): void&lt;br/&gt;+ playWavFile(wavFile: File): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="550" width="320" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- ChatClient -->
+        <mxCell id="class_ChatClient" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ChatClient&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- host: String&lt;br/&gt;- port: int&lt;br/&gt;- socket: Socket&lt;br/&gt;- is: DataInputStream&lt;br/&gt;- os: DataOutputStream&lt;br/&gt;- currentUser: User&lt;br/&gt;- sessionToken: String&lt;br/&gt;- listener: ClientListener&lt;br/&gt;- pendingRequests: Map&amp;lt;String, CompletableFuture&amp;gt;&lt;br/&gt;- heartbeatScheduler: ScheduledExecutorService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ connect(): void&lt;br/&gt;+ login(u: String, p: String): CompletableFuture&amp;lt;User&amp;gt;&lt;br/&gt;+ register(u: String, e: String, p: String, d: String): CompletableFuture&lt;br/&gt;+ sendMessage(msg: Message): CompletableFuture&lt;br/&gt;+ editMessage(id: String, text: String): void&lt;br/&gt;+ recallMessage(id: String): void&lt;br/&gt;+ reactMessage(id: String, emoji: String, act: String): void&lt;br/&gt;+ sendFriendRequest(targetId: String): CompletableFuture&lt;br/&gt;+ sendVoiceChunk(audioData: byte[]): void&lt;br/&gt;+ sendCallSignal(targetId: String, signal: String): void&lt;br/&gt;- receiveLoop(): void&lt;br/&gt;- startHeartbeat(): void&lt;br/&gt;+ close(): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="490" width="350" height="360" as="geometry" />
+        </mxCell>
+
+        <!-- ClientListener Interface -->
+        <mxCell id="class_Listener" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br/&gt;ClientListener&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ onMessageReceived(message: Message): void&lt;br/&gt;+ onMessageEdited(messageId: String, newContent: String): void&lt;br/&gt;+ onMessageRecalled(messageId: String): void&lt;br/&gt;+ onMessageReacted(messageId: String, reacts: Map): void&lt;br/&gt;+ onTyping(convId: String, uid: String, name: String, isTyping: boolean): void&lt;br/&gt;+ onUserOnline(userId: String, username: String, displayName: String): void&lt;br/&gt;+ onUserOffline(userId: String): void&lt;br/&gt;+ onFriendRequestReceived(req: FriendRequest): void&lt;br/&gt;+ onCallSignal(call: CallSession, signalType: String): void&lt;br/&gt;+ onAudioReceived(audioData: byte[]): void&lt;br/&gt;+ onServerNotice(message: String): void&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="910" width="320" height="210" as="geometry" />
+        </mxCell>
+
+        <!-- ProtocolUtils -->
+        <mxCell id="class_ProtocolUtils" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ProtocolUtils&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ readFrame(in: DataInputStream): Frame&lt;br/&gt;+ writeFrame(out: DataOutputStream, type: byte, payload: byte[]): void&lt;br/&gt;+ writePacket(out: DataOutputStream, packet: Packet): void&lt;br/&gt;+ parsePacket(frame: Frame): Packet&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="910" width="350" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Frame -->
+        <mxCell id="class_Frame" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Frame&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ TYPE_JSON: byte = 0x01&lt;br/&gt;+ TYPE_FILE_CHUNK: byte = 0x02&lt;br/&gt;+ TYPE_AUDIO_DATA: byte = 0x05&lt;br/&gt;- type: byte&lt;br/&gt;- payload: byte[]&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ getType(): byte&lt;br/&gt;+ getPayload(): byte[]&lt;br/&gt;+ getLength(): int&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="870" y="1070" width="210" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Packet -->
+        <mxCell id="class_Packet" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Packet&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- version: int&lt;br/&gt;- type: String&lt;br/&gt;- requestId: String&lt;br/&gt;- token: String&lt;br/&gt;- status: String&lt;br/&gt;- message: String&lt;br/&gt;- payload: JsonElement&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;+ toJson(): String&lt;br/&gt;+ fromJson(json: String): Packet&lt;br/&gt;+ getPayloadAs(clazz: Class): T&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="1070" width="220" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- Message -->
+        <mxCell id="class_Message" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Message&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;&quot;&gt;- id: String&lt;br/&gt;- conversationId: String&lt;br/&gt;- senderId: String&lt;br/&gt;- senderName: String&lt;br/&gt;- clientMessageId: String&lt;br/&gt;- messageType: String&lt;br/&gt;- content: String&lt;br/&gt;- reactions: Map&amp;lt;String, List&amp;gt;&lt;br/&gt;- isRecalled: boolean&lt;br/&gt;- isEdited: boolean&lt;br/&gt;- createdAt: Instant&lt;/p&gt;" style="html=1;whiteSpace=wrap;overflow=hidden;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fontColor=#0F172A;fontFamily=Segoe UI,Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="930" width="220" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS / EDGES -->
+        <!-- HelloApplication to HelloController -->
+        <mxCell id="edge_app_ctrl" value="Khởi tạo UI" style="endArrow=classic;dashed=1;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_HelloApp" target="class_HelloCtrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- HelloController to ChatController -->
+        <mxCell id="edge_hello_chat" value="Chuyển màn hình chính" style="endArrow=classic;dashed=1;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_HelloCtrl" target="class_ChatCtrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- HelloController to ChatClient -->
+        <mxCell id="edge_hello_client" value="Kết nối &amp; Xác thực" style="endArrow=classic;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_HelloCtrl" target="class_ChatClient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatController to AudioService -->
+        <mxCell id="edge_chat_audio" value="Thu / Phát âm thanh" style="endArrow=classic;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ChatCtrl" target="class_AudioSvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatController to ChatClient -->
+        <mxCell id="edge_chat_client" value="Gọi API mạng" style="endArrow=classic;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ChatCtrl" target="class_ChatClient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatController implements ClientListener -->
+        <mxCell id="edge_chat_impl" value="Cài đặt callback" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ChatCtrl" target="class_Listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatClient to ClientListener (Aggregation) -->
+        <mxCell id="edge_client_listener" value="Thông báo sự kiện" style="endArrow=diamondThin;endFill=0;endSize=14;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ChatClient" target="class_Listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatClient to ProtocolUtils -->
+        <mxCell id="edge_client_proto" value="Mã hóa &amp; Đóng khung" style="endArrow=classic;dashed=1;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="class_ChatClient" target="class_ProtocolUtils">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ProtocolUtils to Frame -->
+        <mxCell id="edge_proto_frame" value="Xử lý phân mảnh" style="endArrow=classic;dashed=1;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ProtocolUtils" target="class_Frame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ProtocolUtils to Packet -->
+        <mxCell id="edge_proto_packet" value="Phân tích JSON" style="endArrow=classic;dashed=1;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ProtocolUtils" target="class_Packet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ChatController to Message -->
+        <mxCell id="edge_chat_msg" value="Hiển thị &amp; Soạn thảo" style="endArrow=classic;html=1;strokeColor=#1E40AF;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="class_ChatCtrl" target="class_Message">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

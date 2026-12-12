@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<?import org.example.ungdungchat.client.ui.widgets.AsciiLiquidCanvas?>
+
+<!--
+  Màn hình Đăng nhập & Đăng ký (chuyển thể từ thiết kế AsciiLiquidLogin sang JavaFX).
+  - Nền: AsciiLiquidCanvas (hồ nước chuyển động + lớp ký tự Braille mờ, hỗ trợ kéo thả / tải ảnh nền).
+  - Thẻ giữa: Chia 2 cột (Trái: thấu kính Braille tối màu | Phải: form giấy kem #f4f0e8).
+-->
+<StackPane fx:id="rootPane"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.ungdungchat.client.ui.LoginController"
+           stylesheets="@../styles/auth.css"
+           styleClass="auth-root"
+           prefWidth="1060" prefHeight="680">
+
+    <!-- LỚP 1: Nền nước chuyển động + lưới ký tự Braille tương tác chuột -->
+    <AsciiLiquidCanvas fx:id="liquidCanvas"/>
+
+    <!-- LỚP 2: Thẻ đăng nhập / đăng ký chia 2 cột ở chính giữa -->
+    <StackPane fx:id="centerLayer" pickOnBounds="false">
+        <padding>
+            <Insets top="24" right="28" bottom="72" left="28"/>
+        </padding>
+
+        <HBox fx:id="splitCard" styleClass="liquid-split-card">
+
+            <!-- NỬA TRÁI: Thấu kính kính tối hiển thị mặt nước dạng chấm Braille đa sắc -->
+            <StackPane fx:id="lensContainer" styleClass="liquid-lens-panel" HBox.hgrow="ALWAYS" prefWidth="460">
+                <Region styleClass="liquid-lens-sheen" mouseTransparent="true"/>
+            </StackPane>
+
+            <!-- NỬA PHẢI: Khung form giấy kem #f4f0e8 -->
+            <VBox fx:id="formPanel" styleClass="liquid-form-panel" HBox.hgrow="ALWAYS" prefWidth="460" spacing="12">
+
+                <!-- Nút Quay lại (hiển thị khi đang ở màn hình Đăng ký) -->
+                <HBox alignment="CENTER_LEFT" minHeight="24">
+                    <Button fx:id="btnBackToLogin"
+                            text="← Quay lại"
+                            onAction="#onSwitchToLogin"
+                            styleClass="liquid-back-btn"
+                            visible="false"
+                            managed="false"/>
+                </HBox>
+
+                <!-- Nội dung form căn giữa theo chiều dọc -->
+                <VBox VBox.vgrow="ALWAYS" alignment="CENTER_LEFT" spacing="14">
+
+                    <!-- Tiêu đề -->
+                    <VBox spacing="4">
+                        <Label fx:id="lblEyebrow" text="Đăng nhập vào" styleClass="liquid-eyebrow"/>
+                        <Label text="Messenger" styleClass="liquid-title"/>
+                    </VBox>
+
+                    <!-- FORM 1: ĐĂNG NHẬP -->
+                    <VBox fx:id="formLogin" spacing="11">
+                        <TextField fx:id="txtLoginIdentifier"
+                                   promptText="Email hoặc tên đăng nhập"
+                                   styleClass="liquid-input"/>
+
+                        <!-- Ô mật khẩu kèm nút mắt ẩn/hiện -->
+                        <StackPane alignment="CENTER_RIGHT">
+                            <PasswordField fx:id="txtLoginPassword"
+                                           promptText="Nhập mật khẩu"
+                                           styleClass="liquid-input, liquid-password-field"/>
+                            <TextField fx:id="txtLoginPasswordPlain"
+                                       promptText="Nhập mật khẩu"
+                                       styleClass="liquid-input, liquid-password-field"
+                                       visible="false"
+                                       managed="false"/>
+                            <Button fx:id="btnTogglePassword"
+                                    onAction="#onTogglePasswordVisibility"
+                                    styleClass="liquid-eye-btn"
+                                    focusTraversable="false">
+                                <StackPane.margin>
+                                    <Insets right="6"/>
+                                </StackPane.margin>
+                                <graphic>
+                                    <SVGPath fx:id="svgEyeIcon"
+                                             content="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                                             styleClass="liquid-eye-icon"/>
+                                </graphic>
+                                <tooltip>
+                                    <Tooltip text="Hiện / Ẩn mật khẩu"/>
+                                </tooltip>
+                            </Button>
+                        </StackPane>
+
+                        <!-- Ghi nhớ đăng nhập & Quên mật khẩu -->
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <CheckBox fx:id="chkRememberMe" text="Ghi nhớ đăng nhập" styleClass="liquid-checkbox"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="linkForgotPassword"
+                                    text="Quên mật khẩu?"
+                                    onAction="#onForgotPassword"
+                                    styleClass="liquid-link-muted"/>
+                        </HBox>
+
+                        <Button fx:id="btnLogin"
+                                text="Đăng nhập"
+                                onAction="#onLogin"
+                                styleClass="liquid-submit-btn"
+                                maxWidth="Infinity"
+                                defaultButton="true">
+                            <VBox.margin>
+                                <Insets top="4"/>
+                            </VBox.margin>
+                        </Button>
+
+                        <HBox alignment="CENTER" spacing="4">
+                            <VBox.margin>
+                                <Insets top="4"/>
+                            </VBox.margin>
+                            <Label text="Chưa có tài khoản?" styleClass="liquid-switch-text"/>
+                            <Button text="Đăng ký" onAction="#onSwitchToRegister" styleClass="liquid-switch-btn"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- FORM 2: ĐĂNG KÝ TÀI KHOẢN -->
+                    <VBox fx:id="formRegister" spacing="9" visible="false" managed="false">
+                        <HBox spacing="8">
+                            <TextField fx:id="txtRegUsername"
+                                       promptText="Tên đăng nhập"
+                                       styleClass="liquid-input-compact"
+                                       HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="txtRegDisplayName"
+                                       promptText="Tên hiển thị"
+                                       styleClass="liquid-input-compact"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <TextField fx:id="txtRegEmail"
+                                   promptText="Nhập email"
+                                   styleClass="liquid-input-compact"/>
+
+                        <PasswordField fx:id="txtRegPassword"
+                                       promptText="Tạo mật khẩu (tối thiểu 6 ký tự)"
+                                       styleClass="liquid-input-compact"/>
+
+                        <PasswordField fx:id="txtRegConfirmPassword"
+                                       promptText="Xác nhận mật khẩu"
+                                       styleClass="liquid-input-compact"/>
+
+                        <Button fx:id="btnRegister"
+                                text="Tạo tài khoản"
+                                onAction="#onRegister"
+                                styleClass="liquid-submit-btn"
+                                maxWidth="Infinity">
+                            <VBox.margin>
+                                <Insets top="2"/>
+                            </VBox.margin>
+                        </Button>
+
+                        <HBox alignment="CENTER" spacing="4">
+                            <Label text="Đã có tài khoản?" styleClass="liquid-switch-text"/>
+                            <Button text="Đăng nhập" onAction="#onSwitchToLogin" styleClass="liquid-switch-btn"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Nhãn hiển thị trạng thái / lỗi xác thực -->
+                    <Label fx:id="lblStatus" wrapText="true" maxWidth="Infinity" alignment="CENTER" managed="false" visible="false"/>
+
+                </VBox>
+
+                <!-- CẤU HÌNH MÁY CHỦ SOCKET (Thiết kế đồng bộ phong cách giấy kem) -->
+                <VBox spacing="6">
+                    <HBox fx:id="btnServerConfigToggle"
+                          onMouseClicked="#onToggleServerConfig"
+                          alignment="CENTER_LEFT"
+                          spacing="8"
+                          styleClass="liquid-server-toggle">
+                        <Region styleClass="liquid-server-dot"/>
+                        <Label text="Cấu hình máy chủ Socket" styleClass="liquid-server-toggle-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblServerSummary" text="localhost:8888" styleClass="liquid-server-badge"/>
+                        <Label fx:id="lblServerChevron" text="▸" styleClass="liquid-server-badge"/>
+                    </HBox>
+
+                    <HBox fx:id="boxServerConfig"
+                          spacing="10"
+                          alignment="CENTER_LEFT"
+                          styleClass="liquid-server-box"
+                          visible="false"
+                          managed="false">
+                        <VBox spacing="3" HBox.hgrow="ALWAYS">
+                            <Label text="Máy chủ (Host)" styleClass="liquid-field-caption"/>
+                            <TextField fx:id="txtHost" text="localhost" promptText="localhost" styleClass="liquid-input-compact"/>
+                        </VBox>
+                        <VBox spacing="3" prefWidth="96">
+                            <Label text="Cổng (Port)" styleClass="liquid-field-caption"/>
+                            <TextField fx:id="txtPort" text="8888" promptText="8888" styleClass="liquid-input-compact"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </StackPane>
+
+    <!-- LỚP 3: Nút tải ảnh nền tùy chỉnh ở đáy màn hình -->
+    <StackPane alignment="BOTTOM_CENTER" pickOnBounds="false">
+        <padding>
+            <Insets bottom="18"/>
+        </padding>
+        <HBox alignment="CENTER" spacing="2" styleClass="liquid-upload-chip" maxWidth="-Infinity" maxHeight="-Infinity">
+            <Button fx:id="btnUploadImage"
+                    text="↑ Tải ảnh nền"
+                    onAction="#onChooseBackgroundImage"
+                    styleClass="liquid-upload-btn"/>
+            <Button fx:id="btnClearImage"
+                    text="✕"
+                    onAction="#onClearBackgroundImage"
+                    styleClass="liquid-upload-clear-btn"
+                    visible="false"
+                    managed="false">
+                <tooltip>
+                    <Tooltip text="Xóa ảnh nền và dùng lại nền nước mặc định"/>
+                </tooltip>
+            </Button>
+        </HBox>
+    </StackPane>
+
+</StackPane>

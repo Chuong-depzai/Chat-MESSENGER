@@ -1,0 +1,26 @@
+/* ========================================================================= */
+/* THEME DARK - MESSENGER DESKTOP (TONE VÀNG NGẢ XÁM TRẦM DỊU MẮT)           */
+/* ========================================================================= */
+
+.root.dark-mode, .dark-mode {
+    -color-bg: #1d1c18;
+    -color-surface: #25231e;
+    -color-hover: #332f28;
+    -color-text: #ede7db;
+    -color-text-secondary: #9e9687;
+    -color-accent: #c7bba4;
+    -color-accent-hover: #d6cbb6;
+    -color-accent-text: #151310;
+    -color-sender-name: #c7bba4;
+    -color-bubble-in: #292620;
+    -color-bubble-out: #3a352c;
+    -color-bubble-out-border: #4f483b;
+    -color-bubble-in-text: #ede7db;
+    -color-bubble-out-text: #f4f0e8;
+    -color-bubble-out-subtext: rgba(244, 240, 232, 0.70);
+    -color-divider: #3d3830;
+    -color-divider-strong: #4f483b;
+    -color-badge-online: #22c55e;
+    -color-danger: #ef4444;
+    -color-card-bg: #2b2822;
+}

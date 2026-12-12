@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biểu đồ lớp phía Client - Ứng dụng Messenger TCP</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 24px;
+        }
+        .header-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .title-area h1 {
+            font-size: 22px;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .title-area p {
+            font-size: 14px;
+            color: #475569;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .diagram-container {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            min-height: 800px;
+            display: flex;
+            justify-content: center;
+        }
+        #diagram-svg {
+            width: 100%;
+            max-width: 1200px;
+        }
+        .notice-banner {
+            margin-top: 18px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-card">
+        <div class="title-area">
+            <h1>BIỂU ĐỒ LỚP PHÍA CLIENT (CLIENT-SIDE CLASS DIAGRAM)</h1>
+            <p>Dự án: Hệ thống trò chuyện Messenger TCP (JavaFX + Socket TCP + Java Sound API)</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="exportPNG()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Tải ảnh PNG (Chèn vào Word)
+            </button>
+            <button class="btn-secondary" onclick="copySVG()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                Sao chép mã SVG
+            </button>
+        </div>
+    </div>
+
+    <div class="notice-banner">
+        💡 <strong>Hướng dẫn chèn vào file Word (.docx):</strong> Nhấn nút <strong>"Tải ảnh PNG"</strong> ở trên để tải file ảnh độ nét cao nền trắng về máy, sau đó vào Microsoft Word chọn <strong>Insert &gt; Pictures</strong> (hoặc nhấn chuột phải vào biểu đồ bên dưới, chọn <em>"Copy Image / Sao chép hình ảnh"</em> rồi bấm <em>Ctrl+V</em> dán thẳng vào Word).
+    </div>
+
+    <div class="diagram-container" id="container">
+        <pre class="mermaid" id="diagram-svg">
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#F0F7FF',
+    'primaryTextColor': '#0F172A',
+    'primaryBorderColor': '#2563EB',
+    'lineColor': '#1D4ED8',
+    'secondaryColor': '#FFFFFF',
+    'tertiaryColor': '#F8FAFC',
+    'classText': '#0F172A',
+    'fontFamily': 'Segoe UI, Arial, sans-serif',
+    'fontSize': '14px'
+  }
+}}%%
+classDiagram
+    direction TB
+
+    %% Application & Controllers
+    class HelloApplication {
+        +start(primaryStage: Stage) void
+        +main(args: String[]) void
+    }
+
+    class HelloController {
+        -ChatClient client
+        -TextField txtLoginIdentifier
+        -PasswordField txtLoginPassword
+        -TextField txtHost
+        -TextField txtPort
+        -TextField txtRegUsername
+        -TextField txtRegDisplayName
+        -TextField txtRegEmail
+        -PasswordField txtRegPassword
+        -Label lblStatus
+        +initialize() void
+        +onSwitchToLogin() void
+        +onSwitchToRegister() void
+        +onLogin() void
+        +onRegister() void
+        -ensureConnected() boolean
+    }
+
+    class ChatController {
+        -ChatClient client
+        -AudioService audioService
+        -Stage stage
+        -Conversation activeConversation
+        -List~Conversation~ allConversations
+        -BorderPane rootPane
+        -TextField txtSearch
+        -ListView~Conversation~ listConversations
+        -VBox boxMessages
+        -TextArea txtComposer
+        -Button btnVoiceRecord
+        -Button btnVoiceCall
+        +init(client: ChatClient, stage: Stage) void
+        +onSend() void
+        +onVoiceRecordToggle() void
+        +onStartVoiceCall() void
+        +renderMessage(msg: Message) void
+        +onMessageReceived(message: Message) void
+        +onMessageEdited(id: String, content: String) void
+        +onMessageRecalled(id: String) void
+        +onMessageReacted(id: String, reactions: Map) void
+        +onUserOnline(uid: String, u: String, d: String) void
+        +onUserOffline(uid: String) void
+        +onCallSignal(call: CallSession, signal: String) void
+        +onAudioReceived(audioData: byte[]) void
+    }
+
+    %% Network & Core Client
+    class ChatClient {
+        -String host
+        -int port
+        -Socket socket
+        -DataInputStream is
+        -DataOutputStream os
+        -User currentUser
+        -String sessionToken
+        -ClientListener listener
+        -Map~String, CompletableFuture~ pendingRequests
+        -ScheduledExecutorService heartbeatScheduler
+        +connect() void
+        +login(u: String, p: String) CompletableFuture~User~
+        +register(u: String, e: String, p: String, d: String) CompletableFuture~Packet~
+        +sendMessage(msg: Message) CompletableFuture~Message~
+        +editMessage(messageId: String, text: String) void
+        +recallMessage(messageId: String) void
+        +reactMessage(messageId: String, emoji: String, act: String) void
+        +sendFriendRequest(targetUserId: String) CompletableFuture~Packet~
+        +createConversation(type: String, name: String, ids: List) CompletableFuture~Conversation~
+        +sendVoiceChunk(audioData: byte[]) void
+        +sendCallSignal(targetId: String, signal: String) void
+        -receiveLoop() void
+        -startHeartbeat() void
+        +close() void
+    }
+
+    class ClientListener {
+        <<interface>>
+        +onMessageReceived(message: Message) void
+        +onMessageEdited(messageId: String, newContent: String) void
+        +onMessageRecalled(messageId: String) void
+        +onMessageReacted(messageId: String, reactions: Map) void
+        +onTyping(convId: String, uid: String, name: String, isTyping: boolean) void
+        +onUserOnline(userId: String, username: String, displayName: String) void
+        +onUserOffline(userId: String) void
+        +onFriendRequestReceived(req: FriendRequest) void
+        +onCallSignal(call: CallSession, signalType: String) void
+        +onAudioReceived(audioData: byte[]) void
+        +onServerNotice(message: String) void
+    }
+
+    %% Audio Services
+    class AudioService {
+        +AudioFormat FORMAT
+        -TargetDataLine targetLine
+        -SourceDataLine sourceLine
+        -AtomicBoolean isRecordingVoiceMessage
+        -AtomicBoolean isCallStreaming
+        -ByteArrayOutputStream voiceMessageBuffer
+        +startVoiceRecording() boolean
+        +stopVoiceRecording() File
+        +startCallStreaming(audioConsumer: Consumer~byte[]~) boolean
+        +stopCallStreaming() void
+        +playReceivedAudioChunk(audioData: byte[]) void
+        +playWavFile(wavFile: File) void
+    }
+
+    %% Shared Protocol & Model
+    class ProtocolUtils {
+        +readFrame(in: DataInputStream) Frame
+        +writeFrame(out: DataOutputStream, type: byte, payload: byte[]) void
+        +writePacket(out: DataOutputStream, packet: Packet) void
+        +parsePacket(frame: Frame) Packet
+    }
+
+    class Frame {
+        +byte TYPE_JSON
+        +byte TYPE_FILE_CHUNK
+        +byte TYPE_AUDIO_DATA
+        -byte type
+        -byte[] payload
+        +getType() byte
+        +getPayload() byte[]
+        +getLength() int
+    }
+
+    class Packet {
+        -String type
+        -String requestId
+        -String token
+        -String status
+        -JsonElement payload
+        +toJson() String
+        +fromJson(json: String) Packet
+        +getPayloadAs(clazz: Class) T
+    }
+
+    class Message {
+        -String id
+        -String conversationId
+        -String senderId
+        -String senderName
+        -String messageType
+        -String content
+        -Map~String, List~ reactions
+        -boolean isRecalled
+        -boolean isEdited
+        -Instant createdAt
+    }
+
+    %% Relationships
+    HelloApplication ..> HelloController : Khởi tạo UI
+    HelloController --> ChatClient : Kết nối & Xác thực
+    HelloController ..> ChatController : Chuyển màn hình chính
+    ChatController ..|> ClientListener : Cài đặt callback
+    ChatController --> ChatClient : Gọi API mạng
+    ChatController --> AudioService : Thu / Phát âm thanh
+    ChatClient *-- ClientListener : Thông báo sự kiện
+    ChatClient ..> ProtocolUtils : Mã hóa & Đóng khung
+    ProtocolUtils ..> Frame : Xử lý phân mảnh
+    ProtocolUtils ..> Packet : Phân tích JSON
+    ChatClient ..> Message : Gửi & Nhận tin nhắn
+        </pre>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+
+        function exportPNG() {
+            const svgElement = document.querySelector("#diagram-svg svg");
+            if (!svgElement) {
+                alert("Đang tạo biểu đồ, vui lòng thử lại sau 2 giây!");
+                return;
+            }
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const img = new Image();
+            
+            const bbox = svgElement.getBoundingClientRect();
+            const scale = 2; // Tăng độ nét x2 chuẩn in ấn / Word
+            canvas.width = bbox.width * scale;
+            canvas.height = bbox.height * scale;
+
+            img.onload = function() {
+                ctx.fillStyle = "#FFFFFF"; // Nền trắng sáng thuần túy
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                
+                const link = document.createElement("a");
+                link.download = "Bieu_Do_Lop_Client.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            };
+            img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
+        }
+
+        function copySVG() {
+            const svgElement = document.querySelector("#diagram-svg svg");
+            if (!svgElement) return;
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            navigator.clipboard.writeText(svgData).then(() => {
+                alert("Đã sao chép mã SVG vào bộ nhớ đệm!");
+            });
+        }
+    </script>
+</body>
+</html>

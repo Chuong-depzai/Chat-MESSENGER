@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biểu đồ lớp phía Server - Ứng dụng Messenger TCP</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 24px;
+        }
+        .header-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .title-area h1 {
+            font-size: 22px;
+            color: #047857;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .title-area p {
+            font-size: 14px;
+            color: #475569;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background-color: #059669;
+            color: #ffffff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #047857;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .diagram-container {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            min-height: 850px;
+            display: flex;
+            justify-content: center;
+        }
+        #diagram-svg {
+            width: 100%;
+            max-width: 1300px;
+        }
+        .notice-banner {
+            margin-top: 18px;
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-card">
+        <div class="title-area">
+            <h1>BIỂU ĐỒ LỚP PHÍA SERVER (SERVER-SIDE CLASS DIAGRAM)</h1>
+            <p>Dự án: Hệ thống quản trị máy chủ Messenger TCP (Socket Framing + ThreadPool + MongoDB NoSQL)</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="exportPNG()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Tải ảnh PNG (Chèn vào Word)
+            </button>
+            <button class="btn-secondary" onclick="copySVG()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                Sao chép mã SVG
+            </button>
+        </div>
+    </div>
+
+    <div class="notice-banner">
+        💡 <strong>Hướng dẫn chèn vào file Word (.docx):</strong> Nhấn nút <strong>"Tải ảnh PNG"</strong> ở trên để lưu file ảnh độ phân giải cao nền sáng, sau đó mở file Word chọn <strong>Insert &gt; Pictures</strong> (hoặc nhấn chuột phải vào biểu đồ bên dưới chọn <em>"Copy Image / Sao chép hình ảnh"</em> rồi dán trực tiếp vào file Word).
+    </div>
+
+    <div class="diagram-container" id="container">
+        <pre class="mermaid" id="diagram-svg">
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#F0FDF4',
+    'primaryTextColor': '#0F172A',
+    'primaryBorderColor': '#059669',
+    'lineColor': '#047857',
+    'secondaryColor': '#FFFFFF',
+    'tertiaryColor': '#F8FAFC',
+    'classText': '#0F172A',
+    'fontFamily': 'Segoe UI, Arial, sans-serif',
+    'fontSize': '14px'
+  }
+}}%%
+classDiagram
+    direction TB
+
+    %% Application & Core Server
+    class ServerApplication {
+        -TCPServer server
+        -Label statusLabel
+        -Label connectionCount
+        -Label onlineCount
+        -Label uptimeLabel
+        -Label memoryUsage
+        -TableView~ClientSession~ sessionsTable
+        -TextArea logArea
+        +start(stage: Stage) void
+        +startServer() void
+        +stopServer() void
+        +refreshDashboard() void
+        +onKick(username: String) void
+        +onBan(username: String) void
+        +onBroadcast(msg: String) void
+    }
+
+    class TCPServer {
+        +int PORT = 8888
+        -ExecutorService threadPool
+        -SessionManager sessionManager
+        -UserRepository userRepo
+        -PacketRouter router
+        -ServerSocket serverSocket
+        -boolean running
+        +start() void
+        +shutdown() void
+        +isRunning() boolean
+        +broadcastNotice(msg: String) boolean
+        -acceptConnections(listener: ServerSocket) void
+        -handleClientSocket(socket: Socket) void
+    }
+
+    class ClientSession {
+        -Socket socket
+        -DataInputStream is
+        -DataOutputStream os
+        -User user
+        -String sessionToken
+        -PacketRouter router
+        -Instant connectedAt
+        +run() void
+        +sendPacket(packet: Packet) void
+        +sendFrame(frame: Frame) void
+        +close() void
+        +getUser() User
+    }
+
+    class SessionManager {
+        -SessionManager instance$
+        -ConcurrentHashMap~String, ClientSession~ activeSessions
+        -ConcurrentHashMap~String, String~ tokenToUserId
+        +getInstance()$ SessionManager
+        +registerSession(userId: String, session: ClientSession) void
+        +removeSession(userId: String) void
+        +getSession(userId: String) ClientSession
+        +broadcast(packet: Packet) void
+        +broadcastTo(packet: Packet, userIds: Collection) void
+        +getOnlineUserIds() Set~String~
+    }
+
+    class PacketRouter {
+        -UserRepository userRepo
+        -MessageRepository messageRepo
+        -ConversationRepository convRepo
+        -FriendRepository friendRepo
+        -AuditLogRepository auditRepo
+        -SessionManager sessionManager
+        +handlePacket(session: ClientSession, packet: Packet) void
+        -handleAuth(session: ClientSession, packet: Packet) void
+        -handleMessage(session: ClientSession, packet: Packet) void
+        -handleCall(session: ClientSession, packet: Packet) void
+        -handleFile(session: ClientSession, packet: Packet) void
+    }
+
+    %% Database & Persistence Layer
+    class MongoDBManager {
+        -MongoDBManager instance$
+        -MongoClient mongoClient
+        -MongoDatabase database
+        -boolean isConnected
+        +getInstance()$ MongoDBManager
+        +getCollection(name: String) MongoCollection~Document~
+        -initConnection() void
+        -createIndexes() void
+    }
+
+    class UserRepository {
+        -MongoCollection~Document~ collection
+        -Map~String, User~ inMemoryUsers
+        +findByUsername(username: String) User
+        +findById(userId: String) User
+        +save(user: User) User
+        +updateStatus(userId: String, status: String) void
+        +setBanned(userId: String, banned: boolean) void
+        +searchUsers(query: String) List~User~
+    }
+
+    class MessageRepository {
+        -MongoCollection~Document~ collection
+        -Map~String, List~ inMemoryMessages
+        +saveMessage(msg: Message) Message
+        +getMessageHistory(convId: String, limit: int) List~Message~
+        +updateContent(msgId: String, newContent: String) void
+        +setRecalled(msgId: String) void
+        +updateReactions(msgId: String, reactions: Map) void
+    }
+
+    class ConversationRepository {
+        -MongoCollection~Document~ collection
+        +createConversation(conv: Conversation) Conversation
+        +getUserConversations(userId: String) List~Conversation~
+        +addMember(convId: String, userId: String) void
+        +updateLastMessage(convId: String, snippet: String) void
+    }
+
+    class FriendRepository {
+        -MongoCollection~Document~ reqCollection
+        -MongoCollection~Document~ friendCollection
+        +sendFriendRequest(fromId: String, toId: String) FriendRequest
+        +acceptFriendRequest(requestId: String) boolean
+        +getFriends(userId: String) List~User~
+    }
+
+    class PasswordUtils {
+        +hashPassword(password: String)$ String
+        +verifyPassword(plain: String, hashed: String)$ boolean
+    }
+
+    %% Network Framing & Protocol
+    class ProtocolUtils {
+        +readFrame(in: DataInputStream)$ Frame
+        +writeFrame(out: DataOutputStream, type: byte, payload: byte[])$ void
+        +writePacket(out: DataOutputStream, packet: Packet)$ void
+        +parsePacket(frame: Frame)$ Packet
+    }
+
+    class Frame {
+        +byte TYPE_JSON
+        +byte TYPE_FILE_CHUNK
+        +byte TYPE_AUDIO_DATA
+        -byte type
+        -byte[] payload
+        +getType() byte
+        +getPayload() byte[]
+    }
+
+    class Packet {
+        -String type
+        -String requestId
+        -String token
+        -String status
+        -JsonElement payload
+        +toJson() String
+        +fromJson(json: String) Packet
+    }
+
+    %% Relationships
+    ServerApplication --> TCPServer : Khởi chạy & Điều khiển
+    TCPServer *-- SessionManager : Quản lý phiên
+    TCPServer *-- PacketRouter : Định tuyến nghiệp vụ
+    TCPServer --> ClientSession : Phân phối luồng ThreadPool
+    ClientSession ..|> Runnable : Chạy bất đồng bộ
+    ClientSession ..> ProtocolUtils : Đọc / Ghi Frame
+    ClientSession --> PacketRouter : Chuyển tiếp Packet
+    PacketRouter --> SessionManager : Phát tán tin nhắn
+    PacketRouter --> UserRepository : Quản lý tài khoản
+    PacketRouter --> MessageRepository : Lưu trữ tin nhắn
+    PacketRouter --> ConversationRepository : Quản lý hội thoại
+    PacketRouter --> FriendRepository : Quản lý bạn bè
+    PacketRouter ..> PasswordUtils : Xác thực BCrypt
+    UserRepository ..> MongoDBManager : Kết nối CSDL
+    MessageRepository ..> MongoDBManager : Kết nối CSDL
+    ConversationRepository ..> MongoDBManager : Kết nối CSDL
+    FriendRepository ..> MongoDBManager : Kết nối CSDL
+    ProtocolUtils ..> Frame : Xử lý phân mảnh
+    ProtocolUtils ..> Packet : Phân tích JSON
+        </pre>
+    </div>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+
+        function exportPNG() {
+            const svgElement = document.querySelector("#diagram-svg svg");
+            if (!svgElement) {
+                alert("Đang tạo biểu đồ, vui lòng thử lại sau 2 giây!");
+                return;
+            }
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const img = new Image();
+            
+            const bbox = svgElement.getBoundingClientRect();
+            const scale = 2; // Tăng độ nét x2 chuẩn in ấn / Word
+            canvas.width = bbox.width * scale;
+            canvas.height = bbox.height * scale;
+
+            img.onload = function() {
+                ctx.fillStyle = "#FFFFFF"; // Nền trắng sáng
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                
+                const link = document.createElement("a");
+                link.download = "Bieu_Do_Lop_Server.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            };
+            img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
+        }
+
+        function copySVG() {
+            const svgElement = document.querySelector("#diagram-svg svg");
+            if (!svgElement) return;
+            const svgData = new XMLSerializer().serializeToString(svgElement);
+            navigator.clipboard.writeText(svgData).then(() => {
+                alert("Đã sao chép mã SVG vào bộ nhớ đệm!");
+            });
+        }
+    </script>
+</body>
+</html>

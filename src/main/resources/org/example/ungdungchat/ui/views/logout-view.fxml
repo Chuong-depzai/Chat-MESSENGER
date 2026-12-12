@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.example.ungdungchat.client.ui.widgets.AsciiLiquidCanvas?>
+
+<!--
+  Màn hình Đăng xuất (chuyển thể từ màn hình kết thúc nền đại dương tối trong AsciiLiquidLogin).
+  Hiển thị thông báo phiên đã đóng an toàn và nút quay lại màn hình Đăng nhập.
+-->
+<StackPane fx:id="rootPane"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.ungdungchat.client.ui.LogoutController"
+           stylesheets="@../styles/auth.css"
+           styleClass="auth-root"
+           prefWidth="1060" prefHeight="680">
+
+    <!-- Nền nước đại dương tối + lưới chấm Braille tương tác chuột -->
+    <AsciiLiquidCanvas fx:id="liquidCanvas"/>
+
+    <!-- Khung thông báo đăng xuất căn giữa màn hình -->
+    <VBox alignment="CENTER" spacing="14" maxWidth="480" maxHeight="-Infinity" styleClass="logout-glass-box">
+        <Label fx:id="lblEyebrow" text="Phiên làm việc đã kết thúc" styleClass="logout-eyebrow"/>
+        <Label text="Đã đăng xuất" styleClass="logout-title"/>
+        <Label fx:id="lblLogoutDetail"
+               text="Bạn đã ngắt kết nối an toàn khỏi máy chủ Messenger."
+               wrapText="true"
+               textAlignment="CENTER"
+               styleClass="logout-subtitle"/>
+
+        <Button fx:id="btnBackToLogin"
+                text="← Quay lại đăng nhập"
+                onAction="#onBackToLogin"
+                defaultButton="true"
+                styleClass="logout-return-btn">
+            <VBox.margin>
+                <Insets top="12"/>
+            </VBox.margin>
+        </Button>
+    </VBox>
+
+</StackPane>
